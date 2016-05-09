@@ -17,11 +17,11 @@
 - [4.1 Files in ~/.alloc/*](#4.1)
 - [4.2 Shared functionality](#4.2)
 
+<a name="1"></a>
+## Time Sheets
 
-##[]()1 Time Sheets
-
-
-###[]()1.1 Recording time worked
+<a name="1.1"></a>
+### Recording time worked
 
 
 The most commonly used interface for allocPSA is the web interface, which is accessible from your web browser at 
@@ -183,8 +183,8 @@ Called Jonny, let him know all good.
 
 As you can see, you can run control-z to pause the timer, and run the fg command to resume it. Control-c cancels the whole operation, and control-d will end the timer and create the time sheet item.
 
-
-###[]()1.2 Viewing Your Time Sheets
+<a name="1.2"></a>
+### Viewing Your Time Sheets
 
 
 Once you've recorded some time worked, you can view the time sheets using the 
@@ -224,8 +224,8 @@ user@flora:~$ alloc timesheets --items --t 82
 
 For more information on the various options see `alloc timesheets --help`. Of particular use is the `--status` flag which will let you see all your old time sheets, or time sheets that are rejected etc.
 
-
-###[]()1.3 Submitting a Time Sheet
+<a name="1.3"></a>
+### Submitting a Time Sheet
 
 
 Once you have done a specific amount of work, and recorded that work to a time sheet (generally the 7/7 rule is a good guideline, eg: submit your time sheet after 7 hours of work has been done, or after 7 days have elapsed, whichever comes first), it becomes time to submit your time sheet forward to your project manager.
@@ -272,8 +272,8 @@ user@flora:~$ alloc timesheets -t 88 | alloc submit
 
 Again you can run `alloc submit --help` to see other options you may be interested in.
 
-
-###[]()1.4 Editing Time Sheet Items
+<a name="1.4"></a>
+### Editing Time Sheet Items
 
 
 To edit time sheet items you just need the `alloc edit` command. This command facilitates the editing of both time sheet items, and tasks. If you run `alloc edit --help` and look at the options underneath the `-i` option (for time sheet items - i.e. we're disregarding the edit options for tasks for the time being) you will see the following options:
@@ -344,11 +344,11 @@ user@flora:~$ alloc edit -i 393 --comment "Fixed the combobulator." -v
 
 Note that we use an Item ID (393) that we obtained from the previous listing.
 
+<a name="2"></a>
+## Tasks
 
-##[]()2 Tasks
-
-
-###[]()2.1 Viewing Your List of Tasks
+<a name="2.1"></a>
+### Viewing Your List of Tasks
 
 
 Generally you'll have a list of tasks assigned to you by a manager. To view that list use `alloc tasks.`
@@ -431,8 +431,8 @@ user@flora:~$ alloc tasks -f taskID,taskStatus,taskName -o taskStatus,_taskName
 
 As always you can use `alloc tasks --help` to see all the options.
 
-
-###[]()2.2 Creating A New Task
+<a name="2.2"></a>
+### Creating A New Task
 
 
 The `alloc edit` command can edit existing tasks, and also create new ones.
@@ -447,8 +447,8 @@ user@flora:~$ alloc edit -t new --name "This is a new task" --project 4 -v
 
 Note the `-t new`. So instead of specifying a particular taskID, we pass the word "new" along, which  tells the edit command to create a new task, rather that operate on an existing one.
 
-
-###[]()2.3 Editing An Existing Task
+<a name="2.3"></a>
+### Editing An Existing Task
 
 
 We can edit our newly created task using a similar command to the command that created it. Note that the `-t new` has been replace with `-t 324`. As we now need to specify which task we want to edit.
@@ -460,10 +460,11 @@ user@flora:~$ alloc edit -t 324 --name "This is a new task, with a much better n
   :-] Task 324 updated.
 ~~~
 
-##[]()3 Comments
+<a name="3"></a>
+## Comments
 
-
-###[]()3.1 Adding Comments to Tasks, Time Sheets etc
+<a name="3.1"></a>
+### Adding Comments to Tasks, Time Sheets etc
 
 
 Tasks, Time Sheets, Projects and Clients can all have comments added to them. Often the comments aren't just added  to the entity, but are also emailed to some nominated recipients as well.
@@ -507,8 +508,8 @@ This is the comment, I hope you all enjoy it!<ctrl-d>
 
 As noted in the first line of output, if you hit contrl-c, it will cancel the sending of the message. If you hit control-d it will send the message. Sometimes control-d needs to be hit twice, as it first sends an end-of-line character to the end of the current line, and then kills the reading of standard-input on the second time. This is a python bug :-(
 
-
-###[]()3.2 Viewing/reading Comments on Tasks, Time Sheets, etc
+<a name="3.2"></a>
+### Viewing/reading Comments on Tasks, Time Sheets, etc
 
 As comments in alloc usually represent a series of threaded email conversations the tool to fetch all the comments for eg a Task, is called `alloc mbox`. Mbox  is the format that email messages can be stored in, where one big file can hold many email messages.
 
@@ -529,13 +530,14 @@ alloc mbox --task 4 | less
 alloc mbox --task 4 > somefile.txt
 ~~~
 
-##[]()4 Other Interesting Stuff
+<a name="4"></a>
+## Other Interesting Stuff
 
 
 Here's a collection of other interesting features and odds and ends.
 
-
-###[]()4.1 Files in ~/.alloc/
+<a name="4.1"></a>
+### Files in ~/.alloc/
 
 
 The .alloc directory is automatically created when you first invoke alloc. It contains the following files:
@@ -584,8 +586,8 @@ Will hotswap between them.
 
 Note that in the main setup, the variables `alloc_http_user` and `alloc_http_pass` are set. These credentials are useful if your instance of alloc is only accessible once you have been authenticated by HTTP Auth.
 
-
-###[]()4.2 Shared functionality
+<a name="4.2"></a>
+### Shared functionality
 
 
 There is certain functionality that is shared across all or most of the alloc sub-commands. For example by default the output of most commands will be an ascii table, however if the output device is not a TTY, (i.e. you are capturing the output to a pipe or redirecting to a file etc) then the output will be automatically converted into CSV. Eg:
